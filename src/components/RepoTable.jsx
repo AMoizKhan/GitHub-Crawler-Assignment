@@ -1,41 +1,3 @@
-// "use client";
-// import { useEffect, useState } from "react";
-
-// export default function RepoTable() {
-//   const [repos, setRepos] = useState([]);
-
-//   useEffect(() => {
-//     fetch("/api/crawl")
-//       .then((r) => r.json())
-//       .then(() => fetch("/api/getRepos"))
-//       .then((r) => r.json())
-//       .then(setRepos);
-//   }, []);
-
-//   return (
-//     <div className="p-6">
-//       <h2 className="text-2xl font-bold mb-4">GitHub Repo Stars</h2>
-//       <table className="table-auto w-full border border-gray-300">
-//         <thead>
-//           <tr className="bg-gray-900">
-//             <th className="px-4 py-2 border">Name</th>
-//             <th className="px-4 py-2 border">Owner</th>
-//             <th className="px-4 py-2 border">Stars</th>
-//           </tr>
-//         </thead>
-//         <tbody>
-//           {repos.map((r, i) => (
-//             <tr key={i}>
-//               <td className="px-4 py-2 border">{r.name}</td>
-//               <td className="px-4 py-2 border">{r.owner}</td>
-//               <td className="px-4 py-2 border">{r.stars}</td>
-//             </tr>
-//           ))}
-//         </tbody>
-//       </table>
-//     </div>
-//   );
-// }
 "use client";
 import { useEffect, useState } from "react";
 
@@ -48,7 +10,6 @@ export default function RepoTable() {
       .then(() => fetch("/api/getRepos"))
       .then((r) => r.json())
       .then((data) => {
-        // Ensure repos is an array
         if (Array.isArray(data.repos)) {
           setRepos(data.repos);
         } else {
@@ -60,26 +21,34 @@ export default function RepoTable() {
   }, []);
 
   return (
-    <div className="p-6">
-      <h2 className="text-2xl font-bold mb-4">GitHub Repo Stars</h2>
-      <table className="table-auto w-full border border-gray-300">
-        <thead>
-          <tr className="bg-gray-900 text-white">
-            <th className="px-4 py-2 border">Name</th>
-            <th className="px-4 py-2 border">Owner</th>
-            <th className="px-4 py-2 border">Stars</th>
-          </tr>
-        </thead>
-        <tbody>
-          {repos.map((r, i) => (
-            <tr key={i}>
-              <td className="px-4 py-2 border">{r.name}</td>
-              <td className="px-4 py-2 border">{r.owner}</td>
-              <td className="px-4 py-2 border">{r.stars}</td>
+    <div className="p-4 sm:p-6 overflow-x-auto">
+      <h2 className="text-xl sm:text-2xl font-bold mb-4 text-center sm:text-left">
+        GitHub Repo Stars
+      </h2>
+
+      <div className="overflow-x-auto rounded-lg shadow-sm border border-gray-300">
+        <table className="min-w-full table-auto text-sm sm:text-base">
+          <thead>
+            <tr className="bg-gray-900 text-white text-left">
+              <th className="px-3 sm:px-4 py-2 border">Name</th>
+              <th className="px-3 sm:px-4 py-2 border">Owner</th>
+              <th className="px-3 sm:px-4 py-2 border">Stars</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {repos.map((r, i) => (
+              <tr
+                key={i}
+                className="hover:bg-gray-100 transition-colors text-white"
+              >
+                <td className="px-3 sm:px-4 py-2 border break-words">{r.name}</td>
+                <td className="px-3 sm:px-4 py-2 border break-words">{r.owner}</td>
+                <td className="px-3 sm:px-4 py-2 border text-center">{r.stars}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
