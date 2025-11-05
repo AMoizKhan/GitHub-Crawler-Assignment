@@ -1,81 +1,33 @@
-<<<<<<< HEAD
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# 🕸️ GitHub Crawler
 
-## Getting Started
+This project is a **GitHub Stars Crawler** that fetches repositories using the **GitHub GraphQL API** and stores their star counts in a **PostgreSQL database**.  
+It is built using **Next.js**, **Node.js**, and **PostgreSQL**, and includes a working **GitHub Actions pipeline**.
 
-First, run the development server:
+---
 
+## 🚀 Features
+- Fetches repositories and their star counts from GitHub.
+- Stores data efficiently in PostgreSQL.
+- Automatically creates or updates rows using `ON CONFLICT`.
+- API routes for:
+  - `/api/crawl` → Fetch and store GitHub repositories.
+  - `/api/getRepos` → Retrieve all stored repositories.
+- Includes GitHub Actions pipeline to run crawler automatically.
+
+---
+
+## 🛠️ Tech Stack
+- **Next.js 16 (App Router)**
+- **PostgreSQL**
+- **Apollo Client (GraphQL)**
+- **Node.js**
+- **Tailwind CSS**
+
+---
+
+## ⚙️ Setup Instructions
+
+### 1. Clone the repository
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-=======
-name: GitHub Crawler CI
-
-on:
-  push:
-    branches: [ main ]
-  workflow_dispatch:
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    services:
-      postgres:
-        image: postgres:latest
-        ports:
-          - 5432:5432
-        env:
-          POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: github
-        options: >-
-          --health-cmd pg_isready
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
-
-    steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
-        with:
-          node-version: 18
-      - run: npm install
-      - run: npm run build
-      - name: Setup Postgres Schema
-        run: node scripts/setup-db.js
-      - name: Crawl Stars
-        run: node scripts/crawl-stars.js
-      - name: Upload DB Dump
-        run: pg_dump -U postgres -h localhost github > dump.sql
-      - uses: actions/upload-artifact@v3
-        with:
-          name: github-crawler-output
-          path: dump.sql
->>>>>>> c498d3bf8f0846d147084f9edec67b87b207cada
+git clone https://github.com/<your-username>/github-crawler.git
+cd github-crawler
